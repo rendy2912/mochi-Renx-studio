@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "name": "Mochi Uno",
+  "board": "arduino-uno",
+  "display": {
+    "id": "ssd1306-128x32",
+    "rotation": 0
+  },
+  "pins": {
+    "sda": 18,
+    "scl": 19,
+    "touch": 2,
+    "buzzer": 6,
+    "dfRx": 4,
+    "dfTx": 5
+  },
+  "touch": {
+    "type": "ttp223",
+    "activeLow": false,
+    "threshold": 40,
+    "debounceMs": 30,
+    "multiTapWindowMs": 350,
+    "longPressMs": 700
+  },
+  "audio": {
+    "driver": "passive"
+  },
+  "sounds": [
+    {
+      "id": "happy",
+      "name": "Happy",
+      "notes": [
+        {
+          "freq": 988,
+          "ms": 70
+        },
+        {
+          "freq": 1319,
+          "ms": 110
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "idle",
+      "name": "idle",
+      "category": "idle",
+      "fps": 8,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-idle"
+      }
+    },
+    {
+      "id": "happy",
+      "name": "happy",
+      "category": "happy",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-happy"
+      }
+    },
+    {
+      "id": "surprise",
+      "name": "surprise",
+      "category": "surprise",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-surprise"
+      }
+    }
+  ],
+  "expressions": [
+    {
+      "id": "expression1",
+      "name": "Expression 1",
+      "animationId": "happy",
+      "durationMs": 3000,
+      "soundId": "happy"
+    },
+    {
+      "id": "expression2",
+      "name": "Expression 2",
+      "animationId": "surprise",
+      "durationMs": 2500
+    }
+  ],
+  "idleAnimationId": "idle",
+  "interactions": [
+    {
+      "gesture": "TAP1",
+      "action": {
+        "kind": "expression",
+        "expressionId": "expression1",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "TAP2",
+      "action": {
+        "kind": "expression",
+        "expressionId": "expression2",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "TAP3",
+      "action": {
+        "kind": "mode",
+        "mode": "SETTINGS",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    }
+  ],
+  "features": {
+    "settings": true,
+    "clock": false,
+    "navigation": false,
+    "notifications": false,
+    "bluetooth": false
+  },
+  "bluetooth": {
+    "deviceName": "Mochi",
+    "enabledByDefault": true
+  },
+  "modes": {
+    "priorities": {
+      "IDLE": 0,
+      "CLOCK": 10,
+      "EXPRESSION": 20,
+      "NAVIGATION": 30,
+      "NOTIFICATION": 40,
+      "INTRO": 50,
+      "SETTINGS": 60
+    },
+    "returnTo": {
+      "IDLE": "idle",
+      "INTRO": "idle",
+      "EXPRESSION": "previous",
+      "CLOCK": "idle",
+      "NAVIGATION": "previous",
+      "NOTIFICATION": "previous",
+      "SETTINGS": "previous"
+    }
+  },
+  "clock": {
+    "format": "auto",
+    "layout": "big",
+    "showDate": true,
+    "animationMs": 0
+  },
+  "navigation": {
+    "showDuration": true,
+    "showEta": true,
+    "animationMs": 0
+  },
+  "notifications": {
+    "durationMs": 6000,
+    "showApp": true,
+    "showTitle": true,
+    "showText": true,
+    "animationMs": 0
+  },
+  "settings": {
+    "items": [
+      "animSpeed",
+      "brightness",
+      "invert",
+      "volume",
+      "save",
+      "discard",
+      "factoryReset"
+    ],
+    "nextGesture": "TAP1",
+    "changeGesture": "TAP2",
+    "exitGesture": "LONG",
+    "idleTimeoutMs": 30000
+  },
+  "defaults": {
+    "animSpeedPct": 100,
+    "introSpeedPct": 100,
+    "brightness": 255,
+    "invert": false,
+    "volume": 60
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "name": "Mochi DevKit",
+  "board": "esp32-devkit-v1",
+  "display": {
+    "id": "sh1106-128x64",
+    "rotation": 0
+  },
+  "pins": {
+    "sda": 21,
+    "scl": 22,
+    "touch": 4,
+    "buzzer": 25,
+    "dfRx": 16,
+    "dfTx": 17
+  },
+  "touch": {
+    "type": "capacitive",
+    "activeLow": false,
+    "threshold": 40,
+    "debounceMs": 30,
+    "multiTapWindowMs": 350,
+    "longPressMs": 700
+  },
+  "audio": {
+    "driver": "dfplayer",
+    "startupSoundId": "startup"
+  },
+  "sounds": [
+    {
+      "id": "startup",
+      "name": "Startup (0001.mp3)",
+      "track": 1
+    },
+    {
+      "id": "happy",
+      "name": "Happy (0002.mp3)",
+      "track": 2
+    },
+    {
+      "id": "notify",
+      "name": "Notify (0003.mp3)",
+      "track": 3
+    }
+  ],
+  "animations": [
+    {
+      "id": "intro",
+      "name": "intro",
+      "category": "intro",
+      "fps": 10,
+      "loop": false,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-intro"
+      }
+    },
+    {
+      "id": "idle",
+      "name": "idle",
+      "category": "idle",
+      "fps": 8,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-idle"
+      }
+    },
+    {
+      "id": "happy",
+      "name": "happy",
+      "category": "happy",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-happy"
+      }
+    },
+    {
+      "id": "sad",
+      "name": "sad",
+      "category": "sad",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-sad"
+      }
+    },
+    {
+      "id": "angry",
+      "name": "angry",
+      "category": "angry",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-angry"
+      }
+    },
+    {
+      "id": "sleep",
+      "name": "sleep",
+      "category": "sleep",
+      "fps": 3,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-sleep"
+      }
+    },
+    {
+      "id": "surprise",
+      "name": "surprise",
+      "category": "surprise",
+      "fps": 6,
+      "loop": true,
+      "fit": "contain",
+      "dither": "threshold",
+      "threshold": 128,
+      "invert": false,
+      "source": {
+        "kind": "builtin",
+        "preset": "eyes-surprise"
+      }
+    }
+  ],
+  "expressions": [
+    {
+      "id": "expression1",
+      "name": "Expression 1",
+      "animationId": "happy",
+      "durationMs": 3000,
+      "soundId": "happy"
+    },
+    {
+      "id": "expression2",
+      "name": "Expression 2",
+      "animationId": "surprise",
+      "durationMs": 2500
+    },
+    {
+      "id": "expression3",
+      "name": "Expression 3",
+      "animationId": "sleep",
+      "durationMs": 5000
+    }
+  ],
+  "idleAnimationId": "idle",
+  "introAnimationId": "intro",
+  "interactions": [
+    {
+      "gesture": "TAP1",
+      "action": {
+        "kind": "expression",
+        "expressionId": "expression1",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "TAP2",
+      "action": {
+        "kind": "expression",
+        "expressionId": "expression2",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "TAP3",
+      "action": {
+        "kind": "mode",
+        "mode": "SETTINGS",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "TAP4",
+      "action": {
+        "kind": "mode",
+        "mode": "CLOCK",
+        "cooldownMs": 0,
+        "transition": "cut"
+      }
+    },
+    {
+      "gesture": "LONG",
+      "action": {
+        "kind": "expression",
+        "expressionId": "expression3",
+        "cooldownMs": 0,
+        "transition": "wipe"
+      }
+    }
+  ],
+  "features": {
+    "settings": true,
+    "clock": true,
+    "navigation": true,
+    "notifications": true,
+    "bluetooth": true
+  },
+  "bluetooth": {
+    "deviceName": "Mochi",
+    "enabledByDefault": true
+  },
+  "modes": {
+    "priorities": {
+      "IDLE": 0,
+      "CLOCK": 10,
+      "EXPRESSION": 20,
+      "NAVIGATION": 30,
+      "NOTIFICATION": 40,
+      "INTRO": 50,
+      "SETTINGS": 60
+    },
+    "returnTo": {
+      "IDLE": "idle",
+      "INTRO": "idle",
+      "EXPRESSION": "previous",
+      "CLOCK": "idle",
+      "NAVIGATION": "previous",
+      "NOTIFICATION": "previous",
+      "SETTINGS": "previous"
+    }
+  },
+  "clock": {
+    "format": "24h",
+    "layout": "big",
+    "showDate": true,
+    "animationMs": 0
+  },
+  "navigation": {
+    "showDuration": true,
+    "showEta": true,
+    "animationMs": 0
+  },
+  "notifications": {
+    "durationMs": 6000,
+    "showApp": true,
+    "showTitle": true,
+    "showText": true,
+    "animationMs": 0,
+    "soundId": "notify"
+  },
+  "settings": {
+    "items": [
+      "animSpeed",
+      "introSpeed",
+      "brightness",
+      "invert",
+      "volume",
+      "bluetooth",
+      "save",
+      "discard",
+      "factoryReset"
+    ],
+    "nextGesture": "TAP1",
+    "changeGesture": "TAP2",
+    "exitGesture": "LONG",
+    "idleTimeoutMs": 30000
+  },
+  "defaults": {
+    "animSpeedPct": 100,
+    "introSpeedPct": 100,
+    "brightness": 255,
+    "invert": false,
+    "volume": 60
+  }
+}
